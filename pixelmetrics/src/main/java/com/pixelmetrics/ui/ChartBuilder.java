@@ -108,21 +108,27 @@ public final class ChartBuilder {
         return chart;
     }
 
-    /** RQ4: Critic Score vs. Global Sales (Scatter Plot) */
-    public static JFreeChart createCriticVsSalesScatterChart(List<GameRecord> records, double correlation) {
+    /** RQ4: Critic or User Score vs. Global Sales (Scatter Plot) */
+    public static JFreeChart createScoreVsSalesScatterChart(
+            List<GameRecord> records, double correlation, boolean useUserScore, String genreFilter) {
         XYSeries series = new XYSeries("Games");
         for (GameRecord g : records) {
-            if (g.hasCriticScore() && g.getGlobalSales() > 0) {
+            if (g.getGlobalSales() <= 0) continue;
+            if (useUserScore && g.hasUserScore()) {
+                series.add(g.getUserScore().doubleValue(), g.getGlobalSales());
+            } else if (!useUserScore && g.hasCriticScore()) {
                 series.add(g.getCriticScore().doubleValue(), g.getGlobalSales());
             }
         }
 
-        XYSeriesCollection dataset = new XYSeriesCollection(series);
-        String title = String.format("Critic Score vs. Global Sales (Pearson r = %.3f)", correlation);
+        String scoreType = useUserScore ? "User Score (0 - 10)" : "Critic Score (0 - 100)";
+        String title = String.format("%s vs. Global Sales [%s] (r = %.3f)",
+                useUserScore ? "User Score" : "Critic Score", genreFilter, correlation);
 
+        XYSeriesCollection dataset = new XYSeriesCollection(series);
         JFreeChart chart = ChartFactory.createScatterPlot(
                 title,
-                "Critic Score (0 - 100)",
+                scoreType,
                 "Global Sales (Millions)",
                 dataset,
                 PlotOrientation.VERTICAL,
@@ -130,7 +136,7 @@ public final class ChartBuilder {
         );
 
         chart.setBackgroundPaint(BG_WHITE);
-        chart.getTitle().setFont(new Font("SansSerif", Font.BOLD, 16));
+        chart.getTitle().setFont(new Font("SansSerif", Font.BOLD, 15));
 
         XYPlot plot = chart.getXYPlot();
         plot.setBackgroundPaint(BG_WHITE);
@@ -139,7 +145,7 @@ public final class ChartBuilder {
         plot.setOutlineVisible(false);
 
         XYItemRenderer renderer = plot.getRenderer();
-        renderer.setSeriesPaint(0, new Color(52, 118, 209, 110)); // Semi-transparent blue
+        renderer.setSeriesPaint(0, useUserScore ? new Color(34, 166, 153, 120) : new Color(52, 118, 209, 110));
         renderer.setSeriesShape(0, new Ellipse2D.Double(-2.5, -2.5, 5.0, 5.0));
 
         return chart;
@@ -177,7 +183,7 @@ public final class ChartBuilder {
         plot.setOutlineVisible(false);
 
         BarRenderer renderer = (BarRenderer) plot.getRenderer();
-        renderer.setBarPainter(new StandardBarPainter()); // Flat modern bars
+        renderer.setBarPainter(new StandardBarPainter());
         renderer.setSeriesPaint(0, barColor);
         renderer.setShadowVisible(false);
 

@@ -11,7 +11,7 @@
 
 ## Research Questions & Analytical Approaches
 1. **RQ1 - Global Sales by Genre (Filtered Aggregation & Ranking):**
-   * **Parameters:** Platform (`All` or specific console/PC) and Release Year Range (`Min Year` - `Max Year`).
+   * **Parameters:** Platform (`All` or specific console/PC) and Release Year Range (`1976` - `2017`).
    * **Method:** Filters matching records, sums global sales per genre, sorts descending, and calculates percentage market share.
 2. **RQ2 - Regional Market Share (Category Comparison & Percentage Distribution):**
    * **Parameters:** Genre (`All` or specific genre) and Platform (`All` or specific platform).

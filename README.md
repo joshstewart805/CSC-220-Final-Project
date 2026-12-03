@@ -16,7 +16,7 @@
 2. **RQ2 - Regional Market Share (Category Comparison & Percentage Distribution):**
    * **Parameters:** Genre (`All` or specific genre) and Platform (`All` or specific platform).
    * **Method:** Aggregates unit sales across North America, Europe, Japan, and Other regions and displays proportional market share via a pie chart and summary table.
-3. **RQ3 - Top-$k$ Publishers by Global Sales (Top-$k$ Ranking with Tie Handling):**
+3. **RQ3 - Top Publishers by Global Sales (Top Ranking with Tie Handling):**
    * **Parameters:** User-selected $k$ (`1-50`) and Minimum Games Released (`1-200`).
    * **Method:** Groups titles by valid publisher, filters out publishers below the minimum release threshold, computes total global sales and mean critic score, sorts descending, and includes any publisher tied in total sales at the $k$-th cutoff.
 4. **RQ4 - Review Scores vs. Global Sales (Linear Correlation Analysis):**

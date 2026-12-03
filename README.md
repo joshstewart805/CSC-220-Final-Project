@@ -1,4 +1,3 @@
-# CSC-220-Final-Project
 # PixelMetrics, Interactive Video Game Sales & Ratings Analyzer
 
 ## Overview & Purpose
@@ -11,12 +10,12 @@
 
 ## Research Questions & Analytical Approaches
 1. **RQ1 - Global Sales by Genre (Filtered Aggregation & Ranking):**
-   * **Parameters:** Platform (`All` or specific console/PC) and Release Year Range (`1976` - `2017`).
+   * **Parameters:** Platform (`All` or specific console/PC) and Release Year Range (`Min Year` - `Max Year`).
    * **Method:** Filters matching records, sums global sales per genre, sorts descending, and calculates percentage market share.
 2. **RQ2 - Regional Market Share (Category Comparison & Percentage Distribution):**
    * **Parameters:** Genre (`All` or specific genre) and Platform (`All` or specific platform).
    * **Method:** Aggregates unit sales across North America, Europe, Japan, and Other regions and displays proportional market share via a pie chart and summary table.
-3. **RQ3 - Top Publishers by Global Sales (Top Ranking with Tie Handling):**
+3. **RQ3 - Top-$k$ Publishers by Global Sales (Top-$k$ Ranking with Tie Handling):**
    * **Parameters:** User-selected $k$ (`1-50`) and Minimum Games Released (`1-200`).
    * **Method:** Groups titles by valid publisher, filters out publishers below the minimum release threshold, computes total global sales and mean critic score, sorts descending, and includes any publisher tied in total sales at the $k$-th cutoff.
 4. **RQ4 - Review Scores vs. Global Sales (Linear Correlation Analysis):**
@@ -32,6 +31,38 @@
 * **Dependencies** (configured in `pom.xml`):
   * `org.jfree:jfreechart:1.5.4`
   * `org.junit.jupiter:junit-jupiter:5.10.2`
+  
+  pixelmetrics/
+├── pom.xml                                                 # Maven dependencies (JFreeChart 1.5.4, JUnit 5)
+├── README.md                                               # Project setup, build/run instructions, and documentation
+└── src/
+    ├── main/
+    │   ├── java/
+    │   │   └── com/
+    │   │       └── pixelmetrics/
+    │   │           ├── Main.java                           # Application entry point
+    │   │           ├── analysis/
+    │   │           │   ├── SalesAndRatingsAnalyzer.java    # Core analytics and filtering engine
+    │   │           │   └── StatsHelper.java                # Mean and correlation math utilities
+    │   │           ├── io/
+    │   │           │   ├── CsvDatasetLoader.java           # Parses raw CSV into game objects
+    │   │           │   └── CsvExporter.java                # Exports computed results to CSV
+    │   │           ├── model/
+    │   │           │   ├── AnalysisReport.java             # Container for all five RQ results
+    │   │           │   ├── DatasetSummary.java             # Holds dataset metadata and row counts
+    │   │           │   └── GameRecord.java                 # Data model for one video game
+    │   │           └── ui/
+    │   │               ├── ChartBuilder.java               # Creates styled JFreeChart visualizations
+    │   │               └── MainWindow.java                 # Interactive Swing GUI dashboard
+    │   └── resources/
+    │       └── data/
+    │           └── Video_Game_Sales_as_of_Jan_2017.csv     # Raw video game sales & ratings dataset
+    └── test/
+        └── java/
+            └── com/
+                └── pixelmetrics/
+                    └── analysis/
+                        └── SalesAndRatingsAnalyzerTest.java # JUnit 5 tests for analytics logic
 
 ## Build, Run, and Test Instructions
 From the project root directory (where `pom.xml` is located):
